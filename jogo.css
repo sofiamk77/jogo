@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fec5ea, #f1bbfc);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+/* CAIXA DO JOGO */
+.game-box {
+  background: #ffffffcc;
+  padding: 25px;
+  border-radius: 20px;
+  width: 95%;
+  max-width: 350px;
+  box-shadow: 0 10px 20px #00000030;
+  animation: fadeIn 0.6s ease;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* TITULO */
+h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* PERSONAGEM “ALEATÓRIO” */
+.character {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 10px;
+}
+
+.character img {
+  width: 100%;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  width: 90%;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 2px solid #888;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+/* BOTÃO */
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ff9ce3;
+  color: #333;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff84da;
+}
+
+/* MENSAGEM */
+.result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+/* CONFETTI */
+.confetti {
+  font-size: 35px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* RESPONSIVIDADE EXTRA */
+@media (max-width: 400px) {
+  h1 { font-size: 22px; }
+  input { font-size: 16px; }
+  button { font-size: 16px; }
+}
+/* ----- BOTÕES DE IMAGEM ----- */
+.mini-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.mini-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 4px 12px rgba(255, 140, 180, 0.4);
+}
+
+.mini-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 18px rgba(255, 110, 160, 0.55);
+}

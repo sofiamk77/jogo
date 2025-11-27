@@ -1,0 +1,349 @@
+.mudarjogo{
+    background-color: #fc91b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---- Fundo geral ---- */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+
+    background-image: url('fundo.jpg');
+  background-size: cover;      
+  background-position: center; 
+  background-repeat: no-repeat; 
+}
+
+/* ---- Botão de tema ---- */
+#theme-toggle {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  background: #ffc7d9;
+  color: #6b4a4a;
+  font-weight: bold;
+  transition: 0.3s;
+}
+#theme-toggle:hover {
+  background: #ffb3ca;
+}
+
+/* -------------------------------------- */
+/* ---- CALCULADORA CUTE + COELHO 🐰 ---- */
+/* -------------------------------------- */
+
+.calculator {
+  position: relative;
+  padding: 18px;
+  border-radius: 25px;
+  width: min(270px, 90%);   /* 🔹 menor para notebook */
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  /* sombra cute */
+  box-shadow: 0 8px 18px rgba(255, 160, 190, 0.45);
+
+  /* borda personalizada */
+  background-image: url("light-border.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  transition: 0.3s ease;
+}
+
+/* ---- ORELHAS ---- (agora menores) */
+.calculator::before,
+.calculator::after {
+  content: "";
+  position: absolute;
+  top: -55px;
+  width: 45px;
+  height: 90px;
+  background: #ffeef5;
+  border-radius: 45px 45px 0 0;
+  border: 3px solid #f596b1;
+  z-index: -1;
+}
+
+/* Esquerda */
+.calculator::before {
+  left: 28px;
+  transform: rotate(-6deg);
+}
+/* Direita */
+.calculator::after {
+  right: 28px;
+  transform: rotate(6deg);
+}
+
+/* ---- Parte interna das orelhas ---- */
+.calculator .inner-ear {
+  position: absolute;
+  top: -45px;
+  width: 24px;
+  height: 60px;
+  background: #fc91b8;
+  border-radius: 40px 40px 0 0;
+}
+
+.calculator .inner-ear.left { left: 40px; transform: rotate(-6deg); }
+.calculator .inner-ear.right { right: 40px; transform: rotate(6deg); }
+
+/* ---- OLHINHOS (menores) ---- */
+.calculator .eyes {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.eye {
+  width: 15px;
+  height: 15px;
+  background: #6b4a4a;
+  border-radius: 50%;
+  position: relative;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* ---- Boquinha menor ---- */
+.mouth {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 10px;
+  border-bottom: 3px solid #6b4a4a;
+  border-radius: 0 0 50px 50px;
+}
+
+/* ---- MODO ESCURO ---- */
+[data-theme="dark"] body {
+  background: #d6d6d6;
+}
+[data-theme="dark"] .calculator {
+  background-image: url("dark-border.png");
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .eye {
+  background: #333;
+}
+
+/* ---- DISPLAY ---- */
+#display {
+  margin-top: 70px;    /* 🔹 ajustado para nova cabeça */
+  width: 100%;
+  padding: 10px;
+  border-radius: 15px;
+  border: 2px solid #dfb5bd;
+  background: #f8dae1;
+  font-size: 18px;
+  text-align: right;
+  color: #7b5d5d;
+}
+
+/* ---- BOTÕES (menores) ---- */
+.calculator button {
+  padding: 10px;
+  border: none;
+  margin: 4px;
+  border-radius: 13px;
+  cursor: pointer;
+  font-size: 16px;
+  background: #f4c8d1;
+  color: #6b4a4a;
+  transition: 0.2s;
+  width: 60px;     /* 🔹 botões menores */
+
+  transform: scale(1);
+}
+.calculator button:active {
+  transform: scale(0.88);
+}
+.calculator button:hover {
+  background: #efb6c4;
+}
+
+/* ---- dark mode buttons ---- */
+[data-theme="dark"] .calculator button {
+  background: #c5c5c5;
+  color: #333;
+}
+[data-theme="dark"] .calculator button:hover {
+  background: #b3b3b3;
+}
+
+/* ---- LAYOUT ---- */
+.calculator div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* -------------------------------------- */
+/* ---- RESPONSIVIDADE ---- */
+/* -------------------------------------- */
+
+/* Notebook / Tablet */
+@media (min-width: 700px) {
+  .calculator {
+    width: 250px; /* 🔹 ainda menor no notebook */
+  }
+}
+
+/* Celular */
+@media (max-width: 450px) {
+  .calculator {
+    width: 92%;
+  }
+  .calculator button {
+    width: 55px;
+  }
+}
+/* ---- BOCHECHAS ROSADAS ---- */
+.cheeks {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cheek {
+  width: 22px;
+  height: 14px;
+  background: #ff9ec0;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+/* ---- ANIMAÇÃO DE BRILHO NAS ORELHAS ---- */
+@keyframes ear-glow {
+  0% {
+    filter: drop-shadow(0 0 2px #ffb6cf);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px #ff8fbc);
+  }
+  100% {
+    filter: drop-shadow(0 0 4px #ffb6cf);
+  }
+}
+
+/* aplicar luz às orelhas */
+.calculator::before,
+.calculator::after {
+  animation: ear-glow 2.5s ease-in-out infinite;
+}
+#display {
+  margin-top: 70px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 15px;
+  background: #f8dae1;
+  font-size: 18px;
+  text-align: right;
+  color: #7b5d5d;
+  border: 3px solid #ffb6c9;
+  animation: borderPulse 2.4s infinite ease-in-out;
+}
+
+/* animação */
+@keyframes borderPulse {
+  0% {
+    border-color: #ffb6c9;
+    box-shadow: 0 0 6px rgba(255, 182, 200, 0.6);
+  }
+  50% {
+    border-color: #ff8fb4;
+    box-shadow: 0 0 14px rgba(255, 140, 180, 0.9);
+  }
+  100% {
+    border-color: #ffb6c9;
+    box-shadow: 0 0 6px rgba(255, 182, 200, 0.6);
+  }
+}
+/* ---------- HISTÓRICO DE CÁLCULOS ---------- */
+.history {
+  margin-top: 20px;
+  width: 260px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #ffffffcc;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(255, 150, 180, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.history h3 {
+  text-align: center;
+  color: #6b4a4a;
+  margin-bottom: 8px;
+}
+
+.history-item {
+  padding: 6px;
+  background: #ffe5ee;
+  border-radius: 10px;
+  margin: 5px 0;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.history-item:hover {
+  background: #ffcddd;
+  transform: scale(1.03);
+}
+/* ----- BOTÕES DE IMAGEM ----- */
+.mini-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.mini-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 4px 12px rgba(255, 140, 180, 0.4);
+}
+
+.mini-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 18px rgba(255, 110, 160, 0.55);
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Enigma de Aleatório</title>
+<link rel="stylesheet" href="jogo.css">
+</head>
+<!-- BOTÕES COM IMAGENS -->
+<div class="mini-buttons">
+  <a href="index.html">
+    <img src="calculadora.jpg" alt="Jogo" class="mini-btn">
+  </a>
+
+  <a href="tabuada.html">
+    <img src="tabuada.jpg" alt="Tabuada" class="mini-btn">
+  </a>
+</div>
+
+<body>
+<div class="game-box">
+
+  <h1>🔥 O Enigma de Aleatório 🔥</h1>
+
+  <div class="character" id="al">
+    <img src="aleatorio.png" id="al-img">
+  </div>
+
+  <p>Descubra o número secreto entre <b>1 e 100</b>!</p>
+
+  <input type="number" id="guess" placeholder="Seu palpite...">
+  
+  <button onclick="verifyNumber()">Enviar palpite</button>
+
+  <div class="result" id="result"></div>
+
+</div>
+
+<!-- Sons -->
+<audio id="soundFrio" src="frio.mp3"></audio>
+<audio id="soundQuente" src="quente.mp3"></audio>
+<audio id="soundAcerto" src="acerto.mp3"></audio>
+
+
+<script src="jogo.js"></script>
+</body>
+</html>
